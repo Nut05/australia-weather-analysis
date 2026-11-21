@@ -67,8 +67,6 @@ australia-weather-analysis/
 ├── README.md
 ├── environment.yml           # môi trường conda
 ├── LLM_USAGE.md              # nhật ký sử dụng công cụ LLM
-├── AGENTS.md / CLAUDE.md     # hướng dẫn cho AI agent của nhóm
-├── agent/                    # tiến độ, quyết định, ghi chú dữ liệu, nhật ký phiên
 ├── data/
 │   ├── raw/                  # dữ liệu gốc (không commit)
 │   └── processed/            # dữ liệu đã xử lý (không commit)
@@ -114,4 +112,8 @@ Mở thư mục `notebooks/` và chạy lần lượt `01` → `02` → `03` (m�
 - Nhánh `main` luôn chạy được từ đầu đến cuối.
 - Mỗi thành viên làm việc trên nhánh riêng, mở Pull Request để người còn lại review trước khi merge vào `main`.
 - Trước mỗi commit notebook: *Restart Kernel and Run All Cells*.
-- Commit message viết bằng tiếng Anh theo chuẩn Conventional Commits (`feat`, `fix`, `docs`, `chore`, ...). Chi tiết xem [AGENTS.md](AGENTS.md).
+- Commit message viết bằng tiếng Anh theo chuẩn Conventional Commits: `<type>(<scope>): <subject>`, subject viết thường, dạng mệnh lệnh, không có dấu chấm cuối.
+  - Type: `feat`, `fix`, `docs`, `refactor`, `style`, `test`, `chore`.
+  - Scope (tuỳ chọn): `eda`, `q1`–`q4`, `ml`, `src`, `env`, `readme`, `slides`.
+  - Ví dụ: `feat(q2): add bootstrap confidence interval for seasonal rainfall`.
+- Commit và Pull Request không thêm dòng `Co-Authored-By` hay chữ ký của công cụ AI.
