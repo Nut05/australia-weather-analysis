@@ -48,7 +48,3 @@ README phải có: thành viên + MSSV; phân công câu hỏi; mô tả dữ li
 - 15 phút trình bày + 10 phút hỏi đáp. Kể câu chuyện dữ liệu, không đọc code từng dòng. Mỗi người trình bày câu hỏi của mình.
 - Giảng viên có thể hỏi bất kỳ ai về bất kỳ phần nào. Điểm cá nhân có thể khác điểm nhóm, dựa trên vấn đáp và lịch sử Git.
 
-## Dùng LLM
-- Chỉ dùng như người hướng dẫn (giải thích khái niệm, lỗi, hàm). Không dùng để viết phân tích, câu trả lời, phản tư.
-- Ghi mỗi lần dùng đáng kể vào `LLM_USAGE.md`: công cụ, đã hỏi gì, đã dùng / chỉnh sửa thế nào.
-- Phải giải thích được mọi dòng đã nộp.

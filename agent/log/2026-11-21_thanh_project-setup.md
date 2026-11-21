@@ -14,6 +14,13 @@
 - Tạo `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` (tắt attribution), skill `/handoff`, thư mục `agent/`.
 - Kiểm chứng: `RainTomorrow`(t) = `RainToday`(t+1) 100% → nguy cơ leakage; `RainToday` = `Rainfall` > 1 mm; nhiều cột thiếu toàn bộ theo trạm. Ghi ở `data_notes.md`.
 
+- Đọc đồ án mẫu khóa trước (`E:\ĐHK23\NAM4\LTKHDL\EXAMPLE`, cùng bộ dữ liệu) và đề 2025; ghi điểm mạnh / lỗi / phần mới của đề 2026 vào `agent/context/prior_work_review.md`; thêm repo đó vào bảng notebook liên quan trong README.
+
+- Chốt cơ cấu 4 câu = 2 phân tích + 2 ML, mỗi người 1 + 1 (D-008, thay D-007). Tạo lại khung notebook 01/02/03 theo cơ cấu mới (02: Q1, Q2; 03: Q3, Q4 + tổng kết); chạy thử cả 3 trong env, không lỗi. Cập nhật README, AGENTS.md, progress.md.
+- Lưu ý chung: câu hỏi nào lấy cảm hứng từ đồ án khóa trước phải ghi nguồn trong README và nêu rõ điểm khác (đề: dùng lại không trích dẫn = đạo văn = 0 điểm).
+
+- Notebook 01: dựng đầy đủ (đề mục IN HOA, mỗi mục: giới thiệu → code → ô NHẬN XÉT có gợi ý để nhóm tự viết). Mô tả cột lấy từ tài liệu gói `rattle` (rdrr.io); trang BoM chặn truy cập tự động (403). Chạy `nbconvert --execute --inplace` trong env: 88 ô, 10 biểu đồ, không lỗi. Phát hiện mới ghi vào `data_notes.md` (3 tháng trống toàn bộ, 182 dòng rỗng, 3 dòng mây = 9 okta).
+
 ## File thay đổi
 - `README.md`, `LLM_USAGE.md`, `environment.yml`, `.gitignore`, `.gitattributes`
 - `notebooks/01_collection_exploration.ipynb`, `02_analysis.ipynb`, `03_ml_question.ipynb`, `src/__init__.py`

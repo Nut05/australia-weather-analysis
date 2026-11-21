@@ -6,9 +6,11 @@ Người đọc: agent của từng thành viên trong nhóm. Viết ngắn, ch�
 ## Dự án
 
 Đồ án cuối kỳ môn **CSC17104 – Lập trình cho Khoa học Dữ liệu** (FIT HCMUS), deadline **29/11/2026**.
-Nhóm **Jolibee**, 2 thành viên: Thanh, Bình → **4 câu hỏi**, mỗi người phụ trách 2, ít nhất 1 câu dùng machine learning.
+Nhóm **Jolibee**, 2 thành viên: Thanh, Bình → **4 câu hỏi = 2 phân tích + 2 ML**, mỗi người 1 + 1 (D-008):
+Q1 phân tích – Thanh · Q2 phân tích – Bình · Q3 ML – Thanh · Q4 ML – Bình.
 Dữ liệu: **Rain in Australia** (`weatherAUS.csv`, Kaggle), xem D-001.
 Tóm tắt đề bài ở `agent/context/project_overview.md`.
+**Đồ án khóa trước dùng cùng bộ dữ liệu** (6 câu hỏi, có lỗi leakage): đọc `agent/context/prior_work_review.md` trước khi đề xuất câu hỏi hay cách làm ML. Không trùng câu hỏi, không lặp lại lỗi của họ.
 
 ## Quy định dùng AI của môn (bắt buộc, ảnh hưởng điểm)
 
@@ -16,6 +18,7 @@ Tóm tắt đề bài ở `agent/context/project_overview.md`.
 - **Không viết thay** phần phân tích, câu trả lời cho câu hỏi, kết luận hay phản tư cá nhân. Gợi ý và đặt câu hỏi ngược để thành viên tự làm.
 - Thành viên phải giải thích được **từng dòng** khi vấn đáp. Ưu tiên code đơn giản, dùng công cụ đã học (NumPy, pandas, Matplotlib, scikit-learn).
 - Mỗi lần dùng AI đáng kể → thêm một dòng vào `LLM_USAGE.md` (không xóa file này).
+- **Ngoại lệ D-009:** giảng viên cho phép agent viết nháp phần nhận xét / phân tích (xem `agent/decisions.md`). Vẫn phải khai rõ trong `LLM_USAGE.md`; phản tư cá nhân và việc chốt câu hỏi vẫn do thành viên tự làm.
 
 ## Bắt đầu mỗi phiên (bắt buộc)
 
@@ -56,7 +59,7 @@ environment.yml         Môi trường conda
 data/raw/               Dữ liệu gốc — KHÔNG commit, tải theo README
 data/processed/         Dữ liệu đã xử lý — KHÔNG commit
 src/                    Hàm Python dùng lại giữa các notebook
-notebooks/              01_collection_exploration → 02_analysis (Q1–Q3) → 03_ml_question (Q4 + tổng kết)
+notebooks/              01_collection_exploration → 02_analysis (Q1, Q2) → 03_ml_question (Q3, Q4 + tổng kết)
 slides.pdf              Slide thuyết trình (nộp cuối)
 ```
 
@@ -74,6 +77,7 @@ slides.pdf              Slide thuyết trình (nộp cuối)
   - Import và thiết lập chỉ ở ô đầu; seed `RANDOM_STATE = 42`; đường dẫn tương đối (`DATA_RAW / "weatherAUS.csv"`).
   - Không ghi đè dữ liệu gốc: `df_clean = clean(df_raw)`, không `df = clean(df)`.
   - Sau mỗi bước đổi dữ liệu (lọc, merge, bỏ dòng): in và giải thích số dòng.
+  - Tiền xử lý **không** có notebook riêng. Phần chung cho mọi câu (đọc, đổi kiểu, làm sạch) viết thành hàm trong `src/`. Phần riêng của câu nào thì ghi ở mục "Tiền xử lý" của câu đó. Với câu ML, điền thiếu / mã hoá / chuẩn hoá chỉ nằm trong `Pipeline` (fit trên train). Không phân tích trên dữ liệu đã chuẩn hoá: giữ đơn vị gốc (°C, mm, giờ).
   - Mỗi biểu đồ có tiêu đề, nhãn trục, đơn vị, chú thích.
   - *Restart Kernel and Run All Cells* trước khi commit.
 - Thêm thư viện → cập nhật `environment.yml` cùng commit. Không tự ý đổi dataset, stack hay câu hỏi đã chốt.
