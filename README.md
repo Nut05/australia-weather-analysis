@@ -66,6 +66,7 @@ australia-weather-analysis/
 ├── README.md
 ├── environment.yml           # môi trường conda
 ├── LLM_USAGE.md              # nhật ký sử dụng công cụ LLM
+├── AGENTS.md                 # quy ước commit & sử dụng AI
 ├── data/
 │   ├── raw/                  # dữ liệu gốc (không commit)
 │   └── processed/            # dữ liệu đã xử lý (không commit)
@@ -111,3 +112,4 @@ Mở thư mục `notebooks/` và chạy lần lượt `01` → `02` → `03` (m�
 - Nhánh `main` luôn chạy được từ đầu đến cuối.
 - Mỗi thành viên làm việc trên nhánh riêng, mở Pull Request để người còn lại review trước khi merge vào `main`.
 - Trước mỗi commit notebook: *Restart Kernel and Run All Cells*.
+- Commit message viết bằng tiếng Anh theo chuẩn Conventional Commits (`feat`, `fix`, `docs`, `chore`, ...). Chi tiết xem [AGENTS.md](AGENTS.md).
