@@ -66,7 +66,8 @@ australia-weather-analysis/
 ├── README.md
 ├── environment.yml           # môi trường conda
 ├── LLM_USAGE.md              # nhật ký sử dụng công cụ LLM
-├── AGENTS.md                 # quy ước commit & sử dụng AI
+├── AGENTS.md / CLAUDE.md     # hướng dẫn cho AI agent của nhóm
+├── agent/                    # tiến độ, quyết định, ghi chú dữ liệu, nhật ký phiên
 ├── data/
 │   ├── raw/                  # dữ liệu gốc (không commit)
 │   └── processed/            # dữ liệu đã xử lý (không commit)

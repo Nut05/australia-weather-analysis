@@ -1,69 +1,92 @@
-# Quy ước cho trợ lý AI (và thành viên nhóm)
+# AGENTS.md
 
-File này dành cho mọi công cụ AI (Copilot, Cursor, ChatGPT, Claude, Gemini, ...) làm việc trong repo này. **Đọc và tuân thủ toàn bộ trước khi sửa code hoặc tạo commit.**
+Hướng dẫn cho mọi AI agent (Claude Code, Codex, Cursor, Copilot…) làm việc trong repo này.
+Người đọc: agent của từng thành viên trong nhóm. Viết ngắn, chỉ ghi những gì agent cần biết.
 
-Bối cảnh: đồ án cuối kỳ CSC17104 – Lập trình cho Khoa học Dữ liệu (HCMUS), nhóm Jolibee gồm 2 thành viên Thanh và Bình, phân tích bộ dữ liệu Rain in Australia. Yêu cầu chi tiết xem `README.md`.
+## Dự án
 
-## 1. Commit message
+Đồ án cuối kỳ môn **CSC17104 – Lập trình cho Khoa học Dữ liệu** (FIT HCMUS), deadline **29/11/2026**.
+Nhóm **Jolibee**, 2 thành viên: Thanh, Bình → **4 câu hỏi**, mỗi người phụ trách 2, ít nhất 1 câu dùng machine learning.
+Dữ liệu: **Rain in Australia** (`weatherAUS.csv`, Kaggle), xem D-001.
+Tóm tắt đề bài ở `agent/context/project_overview.md`.
 
-### 1.1. Bắt buộc
+## Quy định dùng AI của môn (bắt buộc, ảnh hưởng điểm)
 
-- Viết **bằng tiếng Anh**.
-- Theo chuẩn [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <subject>`.
-- **Không ghi tên bất kỳ công cụ AI nào** trong commit: không dòng `Co-Authored-By: ...` của AI, không dòng `Generated with ...`, không nhắc tới AI trong nội dung commit.
+- Agent chỉ đóng vai **người hướng dẫn**: giải thích khái niệm, lỗi, hàm thư viện; gợi ý hướng làm; review code.
+- **Không viết thay** phần phân tích, câu trả lời cho câu hỏi, kết luận hay phản tư cá nhân. Gợi ý và đặt câu hỏi ngược để thành viên tự làm.
+- Thành viên phải giải thích được **từng dòng** khi vấn đáp. Ưu tiên code đơn giản, dùng công cụ đã học (NumPy, pandas, Matplotlib, scikit-learn).
+- Mỗi lần dùng AI đáng kể → thêm một dòng vào `LLM_USAGE.md` (không xóa file này).
 
-### 1.2. Type
+## Bắt đầu mỗi phiên (bắt buộc)
 
-| Type | Dùng khi |
+1. Đọc `agent/progress.md` để biết việc nào xong, việc nào đang có người làm.
+2. Đọc `agent/decisions.md`. **Không làm trái quyết định đã chốt.** Muốn đổi thì hỏi người dùng trước, rồi ghi thành quyết định mới.
+3. Đọc file trong `agent/context/` liên quan tới việc đang làm (dữ liệu → `data_notes.md`).
+4. Xem vài file log mới nhất trong `agent/log/`.
+
+## Kết thúc phiên (bắt buộc)
+
+1. Tạo **file log mới** `agent/log/YYYY-MM-DD_<thanh-vien>_<chu-de>.md` theo mẫu `agent/log/_TEMPLATE.md`.
+   Không sửa log của người khác (mỗi phiên một file để tránh conflict khi merge).
+2. Cập nhật checkbox trong `agent/progress.md`, chỉ những dòng liên quan việc vừa làm.
+3. Có quyết định mới → thêm vào `agent/decisions.md`.
+4. Phát hiện mới về dữ liệu (giá trị bất thường, quy luật thiếu, lỗi) → thêm vào `agent/context/data_notes.md`.
+5. Nhắc người dùng ghi `LLM_USAGE.md`, commit và push.
+
+Người dùng Claude Code có thể gọi `/handoff` để làm các bước trên.
+
+## Stack
+
+| Thành phần | Công cụ |
 |---|---|
-| `feat` | Thêm nội dung / chức năng mới: phần phân tích mới, câu hỏi mới, biểu đồ mới, hàm mới trong `src/`, mô hình mới |
-| `fix` | Sửa lỗi: code chạy sai, số liệu sai, lỗi tiền xử lý |
-| `docs` | Chỉ sửa tài liệu / chữ: `README.md`, `LLM_USAGE.md`, `AGENTS.md`, các ô Markdown trong notebook |
-| `refactor` | Tổ chức lại code mà không đổi kết quả (ví dụ: chuyển code từ notebook sang `src/`) |
-| `style` | Chỉ định dạng: đổi tên biến, xuống dòng, thứ tự import, không đổi logic |
-| `test` | Thêm / sửa kiểm tra (`assert`, kiểm tra số dòng, ...) |
-| `chore` | Việc lặt vặt khác: `environment.yml`, `.gitignore`, `.gitattributes`, cấu trúc thư mục |
+| Môi trường | conda env `australia-weather` (`environment.yml`, conda-forge, Python 3.12), chạy trong WSL Ubuntu |
+| Phân tích | NumPy, pandas, SciPy, Matplotlib, JupyterLab |
+| Machine learning | scikit-learn (`Pipeline`, cross-validation, permutation importance) |
+| Quản lý phiên bản | Git + GitHub (`Nut05/australia-weather-analysis`, private) |
 
-### 1.3. Scope (không bắt buộc)
-
-`eda`, `q1`, `q2`, `q3`, `q4`, `ml`, `src`, `env`, `readme`, `slides`.
-
-### 1.4. Subject
-
-- Dạng mệnh lệnh, viết thường, không có dấu chấm cuối: `add`, `fix`, `update`, `remove` (không viết `added`, `adds`).
-- Tối đa khoảng 72 ký tự.
-- Nếu cần giải thích thêm: để một dòng trống rồi viết phần body (tiếng Anh).
-
-### 1.5. Ví dụ
+## Cấu trúc thư mục
 
 ```
-feat(eda): add missing-value analysis by location
-feat(q2): add bootstrap confidence interval for seasonal rainfall
-fix(q1): drop duplicated rows before merging station metadata
-docs(readme): add key findings
-docs: log LLM usage for q3
-refactor(src): move cleaning functions out of notebook 01
-chore(env): add seaborn to environment.yml
+AGENTS.md / CLAUDE.md   Hướng dẫn agent (CLAUDE.md chỉ import file này)
+agent/                  Tiến độ, quyết định, context, nhật ký phiên — bộ nhớ chung của nhóm
+.claude/                Cấu hình và skill cho Claude Code
+README.md               Thông tin nộp bài (thành viên, dữ liệu, câu hỏi, cách chạy)
+LLM_USAGE.md            Nhật ký sử dụng LLM (đề bắt buộc)
+environment.yml         Môi trường conda
+data/raw/               Dữ liệu gốc — KHÔNG commit, tải theo README
+data/processed/         Dữ liệu đã xử lý — KHÔNG commit
+src/                    Hàm Python dùng lại giữa các notebook
+notebooks/              01_collection_exploration → 02_analysis (Q1–Q3) → 03_ml_question (Q4 + tổng kết)
+slides.pdf              Slide thuyết trình (nộp cuối)
 ```
 
-Ví dụ **sai**: `update`, `Cập nhật notebook`, `Added Q1 analysis.`, `feat: q1 (Co-Authored-By: Claude ...)`.
+## Quy ước
 
-## 2. Quy định sử dụng AI của đồ án (mục 6 đề bài)
-
-- AI chỉ được dùng như **người hướng dẫn**: giải thích khái niệm, thông báo lỗi, cách dùng hàm thư viện, review code.
-- AI **không được viết thay** phần phân tích, câu trả lời cho các câu hỏi, kết luận hay phần phản tư cá nhân. Hãy gợi ý, giải thích, đặt câu hỏi ngược lại để thành viên tự làm.
-- Thành viên phải giải thích được **từng dòng** code đã nộp. Ưu tiên code đơn giản, dùng các công cụ đã học trong môn (NumPy, pandas, Matplotlib, scikit-learn).
-- Mỗi lần dùng AI đáng kể phải ghi vào `LLM_USAGE.md` (ngày, thành viên, công cụ, đã hỏi gì, đã dùng / chỉnh sửa câu trả lời thế nào). Không xóa file này.
-
-## 3. Quy ước làm việc trong repo
-
-- **Nhánh:** không commit thẳng lên `main`. Mỗi người làm trên nhánh riêng, đặt tên `<tên>/<việc>` (ví dụ `binh/q3`, `thanh/eda`), rồi mở Pull Request để người còn lại review.
-- **Dữ liệu:** không commit file dữ liệu (`data/raw/`, `data/processed/` đã nằm trong `.gitignore`). Đọc dữ liệu bằng đường dẫn tương đối, ví dụ `DATA_RAW / "weatherAUS.csv"`.
-- **Môi trường:** dùng conda env `australia-weather` (`environment.yml`). Thêm thư viện mới thì cập nhật `environment.yml` trong cùng commit (`chore(env): ...`).
-- **Notebook:**
-  - Import và thiết lập chỉ đặt ở ô đầu tiên; seed cố định `RANDOM_STATE = 42`.
-  - Không ghi đè dữ liệu gốc (`df_clean = clean(df_raw)`, không `df = clean(df)`).
-  - Sau mỗi bước làm thay đổi dữ liệu (lọc, merge, bỏ dòng): in ra và giải thích số dòng.
+- Tên file, thư mục, biến, hàm: **tiếng Anh, snake_case**. Markdown trong notebook, README, tài liệu: tiếng Việt.
+- **Commit message: tiếng Anh, Conventional Commits** `<type>(<scope>): <subject>`, subject dạng mệnh lệnh, viết thường, không dấu chấm cuối.
+  - Type: `feat` (phân tích / hàm / mô hình mới), `fix` (sửa lỗi, số liệu sai), `docs` (README, Markdown, `agent/`), `refactor` (tổ chức lại code, không đổi kết quả), `style` (định dạng), `test` (`assert`, kiểm tra), `chore` (`environment.yml`, `.gitignore`, cấu hình).
+  - Scope (tuỳ chọn): `eda`, `q1`–`q4`, `ml`, `src`, `env`, `readme`, `slides`.
+  - Ví dụ: `feat(q2): add bootstrap confidence interval for seasonal rainfall`, `fix(eda): parse Date column as datetime`.
+- Commit và PR **không** thêm dòng `Co-Authored-By`, `Generated with…` hay bất kỳ chữ ký / tên AI nào. Claude Code đã tắt sẵn trong `.claude/settings.json`.
+- Không commit thẳng lên `main`: làm trên nhánh `<ten>/<viec>` (vd. `binh/q3`), mở Pull Request để người còn lại review.
+- Không commit `data/raw/`, `data/processed/`, file `.env`, token.
+- Notebook:
+  - Import và thiết lập chỉ ở ô đầu; seed `RANDOM_STATE = 42`; đường dẫn tương đối (`DATA_RAW / "weatherAUS.csv"`).
+  - Không ghi đè dữ liệu gốc: `df_clean = clean(df_raw)`, không `df = clean(df)`.
+  - Sau mỗi bước đổi dữ liệu (lọc, merge, bỏ dòng): in và giải thích số dòng.
   - Mỗi biểu đồ có tiêu đề, nhãn trục, đơn vị, chú thích.
-  - Chạy *Restart Kernel and Run All Cells* trước khi commit notebook.
-- **Code dùng lại:** đặt trong `src/` thay vì copy giữa các notebook.
+  - *Restart Kernel and Run All Cells* trước khi commit.
+- Thêm thư viện → cập nhật `environment.yml` cùng commit. Không tự ý đổi dataset, stack hay câu hỏi đã chốt.
+
+## Lệnh thường dùng
+
+Chạy trong WSL (Ubuntu) tại thư mục repo:
+
+```bash
+conda env create -f environment.yml          # lần đầu
+conda activate australia-weather
+curl -L -o data/raw/weather.zip https://www.kaggle.com/api/v1/datasets/download/jsphyg/weather-dataset-rattle-package
+unzip -o data/raw/weather.zip -d data/raw && rm data/raw/weather.zip
+jupyter lab
+jupyter nbconvert --to notebook --execute notebooks/01_collection_exploration.ipynb --output /tmp/check.ipynb   # kiểm tra chạy hết
+```
