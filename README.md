@@ -7,7 +7,7 @@
 | Họ tên | MSSV | GitHub |
 |---|---|---|
 | Nguyễn Nhựt Thanh | 23120198 | [Nut05](https://github.com/Nut05) |
-| Nguyễn Ngọc Bình | 23120218 | _TODO_ |
+| Nguyễn Ngọc Bình | 23120218 | [nngoccbinnh1902](https://github.com/nngoccbinnh1902) |
 
 ## Phân công
 
