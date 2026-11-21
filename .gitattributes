@@ -1,0 +1,5 @@
+# Thống nhất ký tự xuống dòng (LF) giữa Windows và WSL
+* text=auto eol=lf
+*.csv -text
+*.png binary
+*.pdf binary

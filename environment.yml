@@ -1,0 +1,14 @@
+name: australia-weather
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - numpy=2.3
+  - pandas=2.3
+  - scipy=1.16
+  - matplotlib=3.10
+  - scikit-learn=1.7
+  - jupyterlab=4.4
+  - ipykernel
+  - pip

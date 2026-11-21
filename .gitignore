@@ -1,0 +1,23 @@
+# Dữ liệu: không commit file dữ liệu (tải lại theo hướng dẫn trong README)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.zip
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Thông tin bí mật
+.env
+kaggle.json
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
