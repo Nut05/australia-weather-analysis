@@ -15,9 +15,9 @@ Nhóm 2 người → 4 câu hỏi: 2 câu phân tích và 2 câu machine learnin
 
 | Câu hỏi | Người phụ trách | Loại | Tiêu chí (D1–D6) | Notebook |
 |---|---|---|---|---|
-| Q1 | Nguyễn Nhựt Thanh | Phân tích | _TODO_ | `02_analysis.ipynb` |
-| Q2 | Nguyễn Ngọc Bình | Phân tích | _TODO_ | `02_analysis.ipynb` |
-| Q3 | Nguyễn Nhựt Thanh | Machine learning | – | `03_ml_question.ipynb` |
+| Q1 | Nguyễn Nhựt Thanh | Phân tích | D3, D4, D5, D6 | `02_q1_analysis.ipynb` → gộp vào `02_analysis.ipynb` |
+| Q2 | Nguyễn Ngọc Bình | Phân tích | _TODO_ | `02_q2_analysis.ipynb` → gộp vào `02_analysis.ipynb` |
+| Q3 | Nguyễn Nhựt Thanh | Machine learning | – | `03_q3_ml.ipynb` → gộp vào `03_ml_question.ipynb` |
 | Q4 | Nguyễn Ngọc Bình | Machine learning | – | `03_ml_question.ipynb` |
 
 | Công việc chung | Người phụ trách |
@@ -41,19 +41,20 @@ Nhóm 2 người → 4 câu hỏi: 2 câu phân tích và 2 câu machine learnin
 
 ### Các notebook công khai liên quan
 
-Kaggle có hơn 850 notebook công khai dùng bộ dữ liệu này; phần lớn tập trung dự đoán `RainTomorrow`.
-
-| Notebook | Tác giả | Nội dung chính | Câu hỏi của nhóm khác ở điểm nào |
-|---|---|---|---|
-| [Prog4DS-Final-Project](https://github.com/ThanhChuong12/Prog4DS-Final-Project) (đồ án CSC17104 năm 2025) | Lê Hà Thanh Chương, Võ Trần Duy Hoàng, Trần Đình Thi | 6 câu: áp suất × độ ẩm, tính mùa, biên độ nhiệt × nắng, động lực gió, so sánh cách điền thiếu, so sánh LR / RF / XGBoost theo Recall | _TODO_ |
-| [Rain tomorrow – leakage-safe, explainable](https://www.kaggle.com/code/jsphyg/rain-tomorrow-leakage-safe-explainable) | Joe Young | Dự đoán `RainTomorrow`, chia dữ liệu theo thời gian | _TODO_ |
-| _TODO_ | | | |
 
 ## Câu hỏi
 
-1. **Q1 (phân tích – Thanh)** – _TODO_
+1. **Q1 (phân tích – Thanh)** – Áp suất tụt mạnh trong ngày có báo trước mưa ngày mai không, và dấu hiệu này mạnh yếu ra sao khi trời khô hay ẩm, ở vùng mưa mùa hè, mưa đều quanh năm hay mưa mùa đông?
+    - *Đo bằng gì:* "sụt áp mạnh" là ngày có mức tụt áp suất 9 giờ sáng → 3 giờ chiều nằm trong nhóm 20% lớn nhất của cùng trạm, cùng tháng trong năm; "mưa ngày mai" là mưa > 1 mm từ 9 giờ sáng ngày mai → 9 giờ sáng ngày kia (không dùng `RainTomorrow` vì khoảng thời gian của nó trùng với số đo 3 giờ chiều); độ mạnh của dấu hiệu là chênh lệch tỉ lệ mưa (điểm %) giữa ngày sụt áp mạnh và ngày khác, so trong cùng trạm, cùng tháng, cùng `RainToday`, kèm khoảng tin cậy 95%.
+    - *Tiêu chí:* D3 (mức tụt áp so với bình thường của trạm–tháng, nhãn mưa đúng ngày hôm sau), D4 (so trong cùng trạm–tháng–`RainToday`, tách theo `Humidity3pm` và vùng mưa), D5 (bootstrap theo trạm), D6 (so với `RainTomorrow`, đổi ngưỡng 10% / 20% / 30%, so thang điểm % với thang tỉ lệ).
+    - *Động lực:* nông dân, người đi biển, người tổ chức việc ngoài trời thường xem "áp suất tụt" là dấu hiệu sắp mưa; câu trả lời cho biết dấu hiệu này đáng tin tới đâu và ở vùng nào thì không nên dựa vào.
+    - Chi tiết: `01_collection_exploration.ipynb`, mục 3.1.
 2. **Q2 (phân tích – Bình)** – _TODO_
-3. **Q3 (ML – Thanh)** – _TODO_
+3. **Q3 (ML – Thanh)** – Lúc 3 giờ chiều, dựa vào thời tiết trong ngày, dự đoán được đêm nay có sương giá hay không (nhiệt độ thấp nhất ≤ 2 °C) ở các trạm hay có sương giá trong mùa lạnh chính xác tới đâu, so với cách đoán "đêm nay giống đêm qua"?
+    - *Bài toán:* nhãn là `MinTemp` của ngày hôm sau ≤ 2 °C (ghép theo ngày); phạm vi tháng 5–9 ở 19 trạm có ≥ 10% đêm sương giá trong giai đoạn train; bỏ những ngày đã ≤ 2 °C trước 3 giờ chiều. Loại `MaxTemp`, `Sunshine`, `WindGust*`, `RainTomorrow` vì rò rỉ dữ liệu.
+    - *Cách làm:* chia theo thời gian (train 2008–2014, test 2015–2017), cross-validation cửa sổ mở rộng theo năm; baseline lớp đa số và "giống đêm qua"; Logistic Regression và HistGradientBoosting trong `Pipeline`; metric chính PR-AUC.
+    - *Động lực:* người trồng trọt phải quyết định từ chiều có chống sương giá cho đêm nay hay không; câu trả lời cho biết số đo lúc 3 giờ chiều giúp được bao nhiêu so với kinh nghiệm nhìn đêm qua.
+    - Chi tiết: `03_q3_ml.ipynb`.
 4. **Q4 (ML – Bình)** – _TODO_
 
 ## Kết quả chính
@@ -71,10 +72,14 @@ australia-weather-analysis/
 │   ├── raw/                  # dữ liệu gốc (không commit)
 │   └── processed/            # dữ liệu đã xử lý (không commit)
 ├── src/                      # các module Python dùng lại
+│   └── cleaning.py           # bước làm sạch chung (kế hoạch ở mục 2.7 notebook 01)
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb
 │   ├── 02_analysis.ipynb
-│   └── 03_ml_question.ipynb
+│   ├── 02_q1_analysis.ipynb  # bản làm việc riêng của Q1, sẽ gộp vào 02_analysis
+│   ├── 02_q2_analysis.ipynb  # bản làm việc riêng của Q2, sẽ gộp vào 02_analysis
+│   ├── 03_ml_question.ipynb
+│   └── 03_q3_ml.ipynb        # bản làm việc riêng của Q3, sẽ gộp vào 03_ml_question
 └── slides.pdf
 ```
 
