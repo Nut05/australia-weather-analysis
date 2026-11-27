@@ -16,9 +16,9 @@ Nhóm 2 người → 4 câu hỏi: 2 câu phân tích và 2 câu machine learnin
 | Câu hỏi | Người phụ trách | Loại | Tiêu chí (D1–D6) | Notebook |
 |---|---|---|---|---|
 | Q1 | Nguyễn Nhựt Thanh | Phân tích | _TODO_ | `02_analysis.ipynb` |
-| Q2 | Nguyễn Ngọc Bình | Phân tích | _TODO_ | `02_analysis.ipynb` |
+| Q2 | Nguyễn Ngọc Bình | Phân tích | D1, D2, D3, D4, D5, D6 | `02_analysis_q2.ipynb` |
 | Q3 | Nguyễn Nhựt Thanh | Machine learning | – | `03_ml_question.ipynb` |
-| Q4 | Nguyễn Ngọc Bình | Machine learning | – | `03_ml_question.ipynb` |
+| Q4 | Nguyễn Ngọc Bình | Machine learning | – | `03_ml_question_q4.ipynb` |
 
 | Công việc chung | Người phụ trách |
 |---|---|
@@ -39,6 +39,12 @@ Nhóm 2 người → 4 câu hỏi: 2 câu phân tích và 2 câu machine learnin
 | **Phạm vi** | Quan sát thời tiết hằng ngày tại 49 địa điểm ở Úc, từ 01/11/2007 đến 25/06/2017 |
 | **Một dòng** | Quan sát thời tiết của một địa điểm trong một ngày |
 
+### Dữ liệu bổ sung
+
+| | |
+|---|---|
+| **Bảng trạm** | `src/stations.py`: bang / vùng lãnh thổ của 49 trạm và nhãn ven biển / nội địa (trạm cách bờ biển hơn khoảng 50 km là nội địa), nhóm lập tay theo vị trí địa lý. Dùng cho Q2 (ghép theo `Location`) và Q4 (phân tích lỗi theo bang) |
+
 ### Các notebook công khai liên quan
 
 Kaggle có hơn 850 notebook công khai dùng bộ dữ liệu này; phần lớn tập trung dự đoán `RainTomorrow`.
@@ -52,9 +58,9 @@ Kaggle có hơn 850 notebook công khai dùng bộ dữ liệu này; phần lớ
 ## Câu hỏi
 
 1. **Q1 (phân tích – Thanh)** – _TODO_
-2. **Q2 (phân tích – Bình)** – _TODO_
+2. **Q2 (phân tích – Bình)** – Những ngày thời tiết dễ gây cháy rừng (nóng ≥ 35 °C, độ ẩm lúc 3 giờ chiều ≤ 20 %, gió giật ≥ 50 km/h) thường rơi vào tháng nào, và vùng nội địa có nhiều ngày như vậy hơn ven biển là vì nội địa nóng hơn, hay vì cùng một mức nóng thì nội địa vẫn khô và gió hơn?
 3. **Q3 (ML – Thanh)** – _TODO_
-4. **Q4 (ML – Bình)** – _TODO_
+4. **Q4 (ML – Bình)** – Ở 16 trạm không có chậu đo bốc hơi, có thể ước lượng lượng bốc hơi mỗi ngày (mm) từ nhiệt độ, độ ẩm, gió và mưa chính xác tới đâu (kiểm tra trên các trạm có chậu đo mà mô hình chưa từng thấy), so với cách lấy trung bình của tháng đó từ các trạm khác? Yếu tố nào quyết định lượng bốc hơi?
 
 ## Kết quả chính
 
@@ -73,8 +79,10 @@ australia-weather-analysis/
 ├── src/                      # các module Python dùng lại
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb
-│   ├── 02_analysis.ipynb
-│   └── 03_ml_question.ipynb
+│   ├── 02_analysis.ipynb           # Q1
+│   ├── 02_analysis_q2.ipynb        # Q2
+│   ├── 03_ml_question.ipynb        # Q3 + tổng kết
+│   └── 03_ml_question_q4.ipynb     # Q4
 └── slides.pdf
 ```
 
@@ -97,6 +105,8 @@ unzip -o data/raw/weather.zip -d data/raw && rm data/raw/weather.zip
 wc -l data/raw/weatherAUS.csv   # kỳ vọng: 145461 (gồm 1 dòng tiêu đề)
 ```
 
+Nếu `curl` trả về file rỗng (Kaggle từ chối `curl` 7.81 của Ubuntu 22.04), thêm `-A "curl/8.10.0"` vào lệnh tải Kaggle. Nếu máy chưa có `unzip`, dùng `python3 -m zipfile -e data/raw/weather.zip data/raw`.
+
 Hoặc tải thủ công từ trang Kaggle ở trên và giải nén `weatherAUS.csv` vào `data/raw/`.
 
 **3. Chạy notebook theo thứ tự**
@@ -105,7 +115,7 @@ Hoặc tải thủ công từ trang Kaggle ở trên và giải nén `weatherAUS
 jupyter lab
 ```
 
-Mở thư mục `notebooks/` và chạy lần lượt `01` → `02` → `03` (mỗi notebook: *Kernel → Restart Kernel and Run All Cells*).
+Mở thư mục `notebooks/` và chạy lần lượt `01` → `02` (`02_analysis`, `02_analysis_q2`) → `03` (`03_ml_question_q4`, rồi `03_ml_question` vì phần tổng kết nằm ở đây). Mỗi notebook tự đọc dữ liệu từ `data/raw/` (*Kernel → Restart Kernel and Run All Cells*).
 
 ## Quy trình làm việc nhóm (Git)
 
