@@ -50,7 +50,7 @@ Nhóm 2 người → 4 câu hỏi: 2 câu phân tích và 2 câu machine learnin
 
 ## Câu hỏi
 
-1. **Q1 (phân tích – Thanh)** – Áp suất tụt mạnh trong ngày có báo trước mưa ngày mai không, và dấu hiệu này mạnh yếu ra sao khi trời khô hay ẩm, ở vùng mưa mùa hè, mưa đều quanh năm hay mưa mùa đông?
+1. **Q1 (phân tích – Thanh)** – Áp suất tụt mạnh trong ngày có báo trước mưa ngày mai không? Dấu hiệu này mạnh yếu ra sao theo độ ẩm buổi chiều, và có khác nhau giữa nơi có mùa mưa vào mùa hè (như Darwin), nơi có mùa mưa vào mùa đông (như Perth) và nơi không có mùa mưa rõ rệt (như Sydney) không?
     - *Đo bằng gì:* "sụt áp mạnh" là ngày có mức tụt áp suất 9 giờ sáng → 3 giờ chiều nằm trong nhóm 20% lớn nhất của cùng trạm, cùng tháng trong năm; "mưa ngày mai" là mưa > 1 mm từ 9 giờ sáng ngày mai → 9 giờ sáng ngày kia (không dùng `RainTomorrow` vì khoảng thời gian của nó trùng với số đo 3 giờ chiều); độ mạnh của dấu hiệu là chênh lệch tỉ lệ mưa (điểm %) giữa ngày sụt áp mạnh và ngày khác, so trong cùng trạm, cùng tháng, cùng `RainToday`, kèm khoảng tin cậy 95%.
     - *Tiêu chí:* D3 (mức tụt áp so với bình thường của trạm–tháng, nhãn mưa đúng ngày hôm sau), D4 (so trong cùng trạm–tháng–`RainToday`, tách theo `Humidity3pm` và vùng mưa), D5 (bootstrap theo trạm), D6 (so với `RainTomorrow`, đổi ngưỡng 10% / 20% / 30%, so thang điểm % với thang tỉ lệ).
     - *Động lực:* nông dân, người đi biển, người tổ chức việc ngoài trời thường xem "áp suất tụt" là dấu hiệu sắp mưa; câu trả lời cho biết dấu hiệu này đáng tin tới đâu và ở vùng nào thì không nên dựa vào.
