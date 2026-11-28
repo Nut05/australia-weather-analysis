@@ -16,9 +16,9 @@ Nhóm 2 người → 4 câu hỏi: 2 câu phân tích và 2 câu machine learnin
 | Câu hỏi | Người phụ trách | Loại | Tiêu chí (D1–D6) | Notebook |
 |---|---|---|---|---|
 | Q1 | Nguyễn Nhựt Thanh | Phân tích | D3, D4, D5, D6 | `02_q1_analysis.ipynb` → gộp vào `02_analysis.ipynb` |
-| Q2 | Nguyễn Ngọc Bình | Phân tích | _TODO_ | `02_q2_analysis.ipynb` → gộp vào `02_analysis.ipynb` |
+| Q2 | Nguyễn Ngọc Bình | Phân tích | D1, D2, D3, D4, D5, D6 | `02_analysis_q2.ipynb` |
 | Q3 | Nguyễn Nhựt Thanh | Machine learning | – | `03_q3_ml.ipynb` → gộp vào `03_ml_question.ipynb` |
-| Q4 | Nguyễn Ngọc Bình | Machine learning | – | `03_ml_question.ipynb` |
+| Q4 | Nguyễn Ngọc Bình | Machine learning | – | `03_ml_question_q4.ipynb` |
 
 | Công việc chung | Người phụ trách |
 |---|---|
@@ -39,6 +39,12 @@ Nhóm 2 người → 4 câu hỏi: 2 câu phân tích và 2 câu machine learnin
 | **Phạm vi** | Quan sát thời tiết hằng ngày tại 49 địa điểm ở Úc, từ 01/11/2007 đến 25/06/2017 |
 | **Một dòng** | Quan sát thời tiết của một địa điểm trong một ngày |
 
+### Dữ liệu bổ sung
+
+| | |
+|---|---|
+| **Bảng trạm** | `src/stations.py`: bang / vùng lãnh thổ của 49 trạm và nhãn ven biển / nội địa (trạm cách bờ biển hơn khoảng 50 km là nội địa), nhóm lập tay theo vị trí địa lý. Dùng cho Q2 (ghép theo `Location`) và Q4 (phân tích lỗi theo bang) |
+
 ### Các notebook công khai liên quan
 
 
@@ -49,13 +55,13 @@ Nhóm 2 người → 4 câu hỏi: 2 câu phân tích và 2 câu machine learnin
     - *Tiêu chí:* D3 (mức tụt áp so với bình thường của trạm–tháng, nhãn mưa đúng ngày hôm sau), D4 (so trong cùng trạm–tháng–`RainToday`, tách theo `Humidity3pm` và vùng mưa), D5 (bootstrap theo trạm), D6 (so với `RainTomorrow`, đổi ngưỡng 10% / 20% / 30%, so thang điểm % với thang tỉ lệ).
     - *Động lực:* nông dân, người đi biển, người tổ chức việc ngoài trời thường xem "áp suất tụt" là dấu hiệu sắp mưa; câu trả lời cho biết dấu hiệu này đáng tin tới đâu và ở vùng nào thì không nên dựa vào.
     - Chi tiết: `01_collection_exploration.ipynb`, mục 3.1.
-2. **Q2 (phân tích – Bình)** – _TODO_
+2. **Q2 (phân tích – Bình)** – Những ngày thời tiết dễ gây cháy rừng (nóng ≥ 35 °C, độ ẩm lúc 3 giờ chiều ≤ 20 %, gió giật ≥ 50 km/h) thường rơi vào tháng nào, và vùng nội địa có nhiều ngày như vậy hơn ven biển là vì nội địa nóng hơn, hay vì cùng một mức nóng thì nội địa vẫn khô và gió hơn?
 3. **Q3 (ML – Thanh)** – Lúc 3 giờ chiều, dựa vào thời tiết trong ngày, dự đoán được đêm nay có sương giá hay không (nhiệt độ thấp nhất ≤ 2 °C) ở các trạm hay có sương giá trong mùa lạnh chính xác tới đâu, so với cách đoán "đêm nay giống đêm qua"?
     - *Bài toán:* nhãn là `MinTemp` của ngày hôm sau ≤ 2 °C (ghép theo ngày); phạm vi tháng 5–9 ở 19 trạm có ≥ 10% đêm sương giá trong giai đoạn train; bỏ những ngày đã ≤ 2 °C trước 3 giờ chiều. Loại `MaxTemp`, `Sunshine`, `WindGust*`, `RainTomorrow` vì rò rỉ dữ liệu.
     - *Cách làm:* chia theo thời gian (train 2008–2014, test 2015–2017), cross-validation cửa sổ mở rộng theo năm; baseline lớp đa số và "giống đêm qua"; Logistic Regression và HistGradientBoosting trong `Pipeline`; metric chính PR-AUC.
     - *Động lực:* người trồng trọt phải quyết định từ chiều có chống sương giá cho đêm nay hay không; câu trả lời cho biết số đo lúc 3 giờ chiều giúp được bao nhiêu so với kinh nghiệm nhìn đêm qua.
     - Chi tiết: `03_q3_ml.ipynb`.
-4. **Q4 (ML – Bình)** – _TODO_
+4. **Q4 (ML – Bình)** – Ở 16 trạm không có chậu đo bốc hơi, có thể ước lượng lượng bốc hơi mỗi ngày (mm) từ nhiệt độ, độ ẩm, gió và mưa chính xác tới đâu (kiểm tra trên các trạm có chậu đo mà mô hình chưa từng thấy), so với cách lấy trung bình của tháng đó từ các trạm khác? Yếu tố nào quyết định lượng bốc hơi?
 
 ## Kết quả chính
 
@@ -72,14 +78,17 @@ australia-weather-analysis/
 │   ├── raw/                  # dữ liệu gốc (không commit)
 │   └── processed/            # dữ liệu đã xử lý (không commit)
 ├── src/                      # các module Python dùng lại
-│   └── cleaning.py           # bước làm sạch chung (kế hoạch ở mục 2.7 notebook 01)
+│   ├── cleaning.py           # bước làm sạch chung (kế hoạch ở mục 2.7 notebook 01)
+│   └── stations.py           # bảng trạm: bang, ven biển / nội địa
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb
 │   ├── 02_analysis.ipynb
-│   ├── 02_q1_analysis.ipynb  # bản làm việc riêng của Q1, sẽ gộp vào 02_analysis
-│   ├── 02_q2_analysis.ipynb  # bản làm việc riêng của Q2, sẽ gộp vào 02_analysis
-│   ├── 03_ml_question.ipynb
-│   └── 03_q3_ml.ipynb        # bản làm việc riêng của Q3, sẽ gộp vào 03_ml_question
+│   ├── 02_analysis_q2.ipynb        # Q2
+│   ├── 02_q1_analysis.ipynb        # bản làm việc riêng của Q1, sẽ gộp vào 02_analysis
+│   ├── 02_q2_analysis.ipynb        # khung trống cho Q2
+│   ├── 03_ml_question.ipynb        # Q3 + tổng kết
+│   ├── 03_ml_question_q4.ipynb     # Q4
+│   └── 03_q3_ml.ipynb              # bản làm việc riêng của Q3, sẽ gộp vào 03_ml_question
 └── slides.pdf
 ```
 
@@ -102,6 +111,8 @@ unzip -o data/raw/weather.zip -d data/raw && rm data/raw/weather.zip
 wc -l data/raw/weatherAUS.csv   # kỳ vọng: 145461 (gồm 1 dòng tiêu đề)
 ```
 
+Nếu `curl` trả về file rỗng (Kaggle từ chối `curl` 7.81 của Ubuntu 22.04), thêm `-A "curl/8.10.0"` vào lệnh tải Kaggle. Nếu máy chưa có `unzip`, dùng `python3 -m zipfile -e data/raw/weather.zip data/raw`.
+
 Hoặc tải thủ công từ trang Kaggle ở trên và giải nén `weatherAUS.csv` vào `data/raw/`.
 
 **3. Chạy notebook theo thứ tự**
@@ -110,7 +121,7 @@ Hoặc tải thủ công từ trang Kaggle ở trên và giải nén `weatherAUS
 jupyter lab
 ```
 
-Mở thư mục `notebooks/` và chạy lần lượt `01` → `02` → `03` (mỗi notebook: *Kernel → Restart Kernel and Run All Cells*).
+Mở thư mục `notebooks/` và chạy lần lượt `01` → `02` (`02_analysis`, `02_analysis_q2`) → `03` (`03_ml_question_q4`, rồi `03_ml_question` vì phần tổng kết nằm ở đây). Mỗi notebook tự đọc dữ liệu từ `data/raw/` (*Kernel → Restart Kernel and Run All Cells*).
 
 ## Quy trình làm việc nhóm (Git)
 
